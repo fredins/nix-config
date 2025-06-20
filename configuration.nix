@@ -100,6 +100,22 @@
     pulse.enable = true;
   };
 
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
+  services.printing = {
+    enable = true;
+    drivers = [pkgs.samsung-unified-linux-driver];
+    listenAddresses = [ "*:631" ];
+    allowFrom = [ "all" ];
+    browsing = true;
+    defaultShared = true;
+    openFirewall = true;
+  };
+
   environment.sessionVariables = rec {
     EDITOR = "nvim";
 	  TERMINAL = "alacritty";
