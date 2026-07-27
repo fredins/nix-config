@@ -108,17 +108,13 @@
     };
   };
 
-
-
   programs.jujutsu = {
     enable = true;
     settings = {
-
       user = {
         name = "fredins";
         email = "fredin.martin@gmail.com";
       };
-
       ui.default-command = "log";
     };
   };
@@ -133,21 +129,6 @@
       # pull.rebase = true;
     };
   };
-
-
-  # programs.ssh.enable = true;
-  # programs.ssh.matchBlocks = {
-  #   "fujutsi" = {
-  #     hostname = " 188.149.179.247";
-  #     user = "fm";
-  #     identityFile = ["~/.ssh/id_ed25519"];
-  #   };
-  #   "fujutsi_local" = {
-  #     hostname = "192.168.68.124";
-  #     user = "fm";
-  #     identityFile = ["~/.ssh/id_ed25519"];
-  #   };
-  # };
 
   programs.bash = {
     enable = true;

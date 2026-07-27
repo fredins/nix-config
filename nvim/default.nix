@@ -29,11 +29,12 @@
     initLua = ''
       vim.g.mapleader     = " "
       vim.opt.incsearch   = true
-      vim.opt.tabstop     = 2
-      vim.opt.softtabstop = 2
-      vim.opt.shiftwidth  = 2
-      vim.opt.expandtab   = true
+      vim.opt.tabstop     = 4
+      vim.opt.softtabstop = 4
+      vim.opt.shiftwidth  = 4
+      vim.opt.expandtab   = false
       vim.opt.backup      = false
+			vim.opt.swapfile    = false
       vim.opt.scrolloff   = 10
       vim.opt.mouse       = 'a'
       vim.opt.undofile    = true
@@ -94,7 +95,6 @@
             matching = { disallow_symbol_nonprefix_matching = false }
           })
 
-
           vim.keymap.set("n", "<C-y>", vim.diagnostic.open_float)
           vim.keymap.set("n", "K", vim.lsp.buf.hover)
           vim.keymap.set("n", "<Leader>g", vim.lsp.buf.declaration)
@@ -129,6 +129,20 @@
           require("lspconfig")["pyright"].setup {
             capabilities = capabilities
           }
+
+          -- require("lspconfig")["ccls"].setup {
+          --   capabilities = capabilities,
+          --   autostart = false,
+          --   init_options = {
+          --     compilationDatabaseDirectory = "product/build";
+          --     index = {
+          --       threads = 0;
+          --     };
+          --     clang = {
+          --       excludeArgs = { "-frounding-math"} ;
+          --     };
+          --   }
+          -- }
 
           require("lspconfig")["clangd"].setup {
             capabilities = capabilities,
@@ -265,7 +279,7 @@
           vim.g.haskell_ident_disable           = 1
         '';
       }
-      (pkgs.vimPlugins.nvim-treesitter.withPlugins (p: with p; [ python lua c cpp glsl typst xml erlang ]))
+      (pkgs.vimPlugins.nvim-treesitter.withPlugins (p: with p; [ python lua c cpp glsl typst xml erlang hlsl llvm ruby ]))
       pkgs.vimPlugins.vim-smoothie
       pkgs.vimPlugins.typst-vim
     ];

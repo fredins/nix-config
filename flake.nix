@@ -11,7 +11,7 @@
 
     hardware.url = "github:nixos/nixos-hardware";
 
-    cornelis.url = "github:isovector/cornelis";
+    cornelis.url = "github:agda/cornelis";
     cornelis.inputs.nixpkgs.follows = "nixpkgs";
 
     nixgl.url = "github:nix-community/nixGL";
@@ -60,15 +60,14 @@
           overlays = [ nixgl.overlay ];
         };
         extraSpecialArgs = { inherit nixpkgs; }; 
-        modules = [ ./home-work.nix ];
+        modules = [ ./home-work-laptop.nix ];
       };
       "marfre03@e141217" = home-manager.lib.homeManagerConfiguration {
         pkgs = import nixpkgs {
           system = "x86_64-linux";
-          overlays = [ nixgl.overlay ];
         };
         extraSpecialArgs = { inherit nixpkgs; }; 
-        modules = [ ./home-work.nix ];
+        modules = [ ./home-work-desktop.nix ];
       };
     };
   };

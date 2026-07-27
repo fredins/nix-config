@@ -11,13 +11,13 @@
       "locked": {
         "lastModified": 1784925254,
         "narHash": "sha256-OQlTqhs7ZwLbiby5v96upm2xQqQWLKqRMzoDynnM1BQ=",
-        "owner": "isovector",
+        "owner": "agda",
         "repo": "cornelis",
         "rev": "cddeac119a2fb3ecb093a28e35426b014c0963dd",
         "type": "github"
       },
       "original": {
-        "owner": "isovector",
+        "owner": "agda",
         "repo": "cornelis",
         "type": "github"
       }

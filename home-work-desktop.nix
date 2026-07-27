@@ -2,7 +2,6 @@
 {
   imports = [
     ./nvim
-    ./xmonad
   ];
 
   nixpkgs = {
@@ -28,29 +27,32 @@
     # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
     stateVersion = "22.05";
     packages = with pkgs; [ 
-      nixgl.nixGLIntel
       ghc 
       haskellPackages.hoogle
       ncdu
-      magic-wormhole
-      okular
+	  mosh
     ];
   };
 
   programs.command-not-found.enable = true;
   programs.home-manager.enable = true;
 
-  programs.ssh.enable = true;
-  programs.ssh.matchBlocks.machine = { 
-    host = "machine";
-    hostname = "10.44.11.180";
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
   };
 
-  services.picom.enable = true;
-  services.picom.shadow = true;
-  services.picom.settings = {
-    clip-shadow-above = "g:a:lxqt-panel";
+  programs.jujutsu = {
+    enable = true;
+    settings = {
+      user = {
+        name = "Martin Fredin";
+        email = "martin.fredin@arm.com";
+      };
+      ui.default-command = "log";
+    };
   };
+
 
   manual.html.enable = true;
 
