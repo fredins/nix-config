@@ -34,7 +34,7 @@
       vim.opt.shiftwidth  = 4
       vim.opt.expandtab   = false
       vim.opt.backup      = false
-	  vim.opt.swapfile    = false
+      vim.opt.swapfile    = false
       vim.opt.scrolloff   = 10
       vim.opt.mouse       = 'a'
       vim.opt.undofile    = true
@@ -43,6 +43,7 @@
       vim.opt.wrap        = false
       vim.opt.signcolumn  = 'no'
       vim.opt.colorcolumn = '120'
+      vim.opt.list        = true
     '';
     plugins = /* with pkgs.vimPlugins;*/ [
       # pkgs.vimPlugins.nvim-lspconfig
@@ -50,7 +51,7 @@
       pkgs.vimPlugins.cmp-buffer
       pkgs.vimPlugins.cmp-path
       pkgs.vimPlugins.cmp-cmdline
-      
+
       {
         plugin = pkgs.vimPlugins.nvim-cmp;
         type = "lua";
@@ -104,11 +105,14 @@
           vim.keymap.set("n", "<Leader>n", vim.lsp.buf.rename)
           vim.keymap.set("n", "<Leader>f", vim.lsp.buf.format)
 
+          local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
           vim.lsp.config("hls",
           {
             cmd = { "haskell-language-server-wrapper", "--lsp" },
             filetypes = { "haskell", "lhaskell", "cabal"},
             root_markers = {"hie.yaml", "stack.yaml", "cabal.project", "*.cabal", "package.yaml"},
+            capabilities = capabilities,
             settings = {
               haskell = {
                 formattingProvider = "stylish-haskell",
@@ -119,18 +123,10 @@
           vim.lsp.enable("hls")
 
           vim.lsp.config("clangd", {
-			cmd = { "clangd" },
+            cmd = { "clangd" },
             filetypes = { "c", "cpp"},
             root_markers = { "compile_commands.json" },
-            capabilities = {
-              textDocument = {
-                completion = {
-             	  completionItem = {
-             	    snippetSupport = true,
-             	  }
-                }
-              }
-		    }
+            capabilities = capabilities,
           })
           vim.lsp.enable("clangd")
 
