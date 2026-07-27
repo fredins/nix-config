@@ -58,6 +58,7 @@
   environment.systemPackages = with pkgs; [];
 
   services.libinput.touchpad.disableWhileTyping = true;
+  services.gnome.gnome-keyring.enable = true;
 
   services.xserver = {
     enable = true;
@@ -91,7 +92,7 @@
   services.blueman.enable =  true;
 
   # Audio
-  hardware.pulseaudio.enable = false;
+  services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
@@ -139,19 +140,19 @@
   programs.nm-applet.enable = true;
   
 
-  i18n.defaultLocale = "en_US.utf8";
+  i18n.defaultLocale = "en_US.UTF-8";
 
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "sv_SE.utf8";
-    LC_IDENTIFICATION = "sv_SE.utf8";
-    LC_MEASUREMENT = "sv_SE.utf8";
-    LC_MONETARY = "sv_SE.utf8";
-    LC_NAME = "sv_SE.utf8";
-    LC_NUMERIC = "sv_SE.utf8";
-    LC_PAPER = "sv_SE.utf8";
-    LC_TELEPHONE = "sv_SE.utf8";
-    LC_TIME = "sv_SE.utf8";
-  };
+  # i18n.extraLocaleSettings = {
+  #   LC_ADDRESS = "sv_SE.utf8";
+  #   LC_IDENTIFICATION = "sv_SE.utf8";
+  #   LC_MEASUREMENT = "sv_SE.utf8";
+  #   LC_MONETARY = "sv_SE.utf8";
+  #   LC_NAME = "sv_SE.utf8";
+  #   LC_NUMERIC = "sv_SE.utf8";
+  #   LC_PAPER = "sv_SE.utf8";
+  #   LC_TELEPHONE = "sv_SE.utf8";
+  #   LC_TIME = "sv_SE.utf8";
+  # };
 
 
   console.keyMap = "sv-latin1";
@@ -174,8 +175,12 @@
         # TODO: Add your SSH public key(s) here, if you plan on using SSH to connect
       ];
       # TODO: Be sure to add any other groups you need (such as networkmanager, audio, docker, etc)
-      extraGroups = [ "wheel" "networkmanager" "Eduroam" ];
+      extraGroups = [ "wheel" "networkmanager" "Eduroam" "docker"];
     };
+  };
+
+  virtualisation.docker = {
+    enable = true;
   };
 
   # This setups a SSH server. Very important if you're setting up a headless system.

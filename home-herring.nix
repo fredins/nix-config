@@ -6,9 +6,9 @@
     ./xmonad
   ];
 
+  /*
   nixpkgs = {
     # You can add overlays here
-    overlays = [ ];
     # Configure your nixpkgs instance
     config = {
       # Disable if you don't want unfree packages
@@ -17,6 +17,7 @@
       allowUnfreePredicate = (_: true);
     };
   };
+  */
 
   home = { 
     username = "fm";
@@ -29,20 +30,16 @@
       # Python
       # (python3.withPackages (ps: with ps; [ numpy matplotlib pandas notebook scikit-learn]))
 
-      chromium
-
       # Fonts
       # lmodern
 
       # System and utilities
       lxqt.lxqt-themes
-      libsForQt5.oxygen-icons5
-      dmenu
+      kdePackages.oxygen-icons
       powertop
       ncdu
       pciutils
       # yt-dlp
-      # spotdl
       ffmpeg
       pandoc
       magic-wormhole
@@ -55,17 +52,14 @@
       # Applications
       # fastfetch
       kitty
-      feh
       qpwgraph
       firefox
+      keepassxc
+      kdePackages.kolourpaint
       kdePackages.okular
-      spotify
-      # discord
       thunderbird
-      zoom-us
       mpv
       qbittorrent
-      keepassxc
 
       # LLVM
       # (llvmPackages_15.libllvm.override{debugVersion = true;})
@@ -73,25 +67,37 @@
       # lldb_15
       
       # Haskell and Agda
-      # ghc
+      haskell.compiler.ghc914
+      # haskell.compiler.ghc967
       # hlint
       haskellPackages.cabal-install
       # haskellPackages.stylish-haskell
       haskellPackages.hoogle
       haskellPackages.haskell-language-server
+      # haskell.packages.ghc96.haskell-language-server
       (agda.withPackages [ agdaPackages.standard-library ])
+      zlib
 
-      erlang
-      erlang-language-platform
+      # erlang
+      # erlang-language-platform
         
-      # haskellPackages.BNFC
-      # haskellPackages.alex
-      # haskellPackages.happy
+      haskellPackages.BNFC
+      haskellPackages.alex
+      haskellPackages.happy
       python3
 
       # Other
       ltex-ls
-      texlive.combined.scheme-full
+      texliveSmall
+
+      yt-dlp
+      llvmPackages_18.libllvm
+      clang
+      eduvpn-client
+      gcr # gnome-keyring prompter
+      nasm
+      codex
+      spirv-tools
     ];
   };
 
@@ -103,31 +109,45 @@
   };
 
 
+
+  programs.jujutsu = {
+    enable = true;
+    settings = {
+
+      user = {
+        name = "fredins";
+        email = "fredin.martin@gmail.com";
+      };
+
+      ui.default-command = "log";
+    };
+  };
+
   programs.command-not-found.enable = true;
   programs.home-manager.enable = true;
   programs.git = {
     enable = true;
-    userName = "fredins";
-    userEmail = "fredin.martin@gmail.com";
-    extraConfig = {
-      pull.rebase = true;
+    settings = {
+      user.name = "fredins";
+      user.email = "fredin.martin@gmail.com";
+      # pull.rebase = true;
     };
   };
 
 
-  programs.ssh.enable = true;
-  programs.ssh.matchBlocks = {
-    "fujutsi" = {
-      hostname = " 188.149.179.247";
-      user = "fm";
-      identityFile = ["~/.ssh/id_ed25519"];
-    };
-    "fujutsi_local" = {
-      hostname = "192.168.68.124";
-      user = "fm";
-      identityFile = ["~/.ssh/id_ed25519"];
-    };
-  };
+  # programs.ssh.enable = true;
+  # programs.ssh.matchBlocks = {
+  #   "fujutsi" = {
+  #     hostname = " 188.149.179.247";
+  #     user = "fm";
+  #     identityFile = ["~/.ssh/id_ed25519"];
+  #   };
+  #   "fujutsi_local" = {
+  #     hostname = "192.168.68.124";
+  #     user = "fm";
+  #     identityFile = ["~/.ssh/id_ed25519"];
+  #   };
+  # };
 
   programs.bash = {
     enable = true;
@@ -140,6 +160,9 @@
       export PATH=$PATH:/home/fm/.local/bin:/home/fm/.cabal/bin
     '';
   };
+
+
+  # services.gnome-keyring.enable = true;
 
   services.kdeconnect = {
     enable = true;

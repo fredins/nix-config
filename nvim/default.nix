@@ -6,6 +6,8 @@
     vimAlias = true;
     vimdiffAlias = true;
     defaultEditor = true;
+    withRuby = false;
+    withPython3 = false;
     extraPackages = with pkgs; [ 
       xclip
       ripgrep
@@ -13,16 +15,18 @@
       (agda.withPackages [ agdaPackages.standard-library ])
       cornelis 
       # ghc
-      # haskellPackages.haskell-language-server
+      haskellPackages.haskell-language-server
+      haskellPackages.stylish-haskell
       # clang-tools
       # llvmPackages_15.libstdcxxClang
       llvmPackages.libllvm
       # llvmPackages.clangUseLLVM
       pyright
-      texlive.combined.scheme-full
+      # erlang-language-platform
+      texliveSmall
       texlab
     ];
-    extraLuaConfig = '' 
+    initLua = ''
       vim.g.mapleader     = " "
       vim.opt.incsearch   = true
       vim.opt.tabstop     = 2
@@ -39,15 +43,15 @@
       vim.opt.signcolumn  = 'no'
       vim.opt.colorcolumn = '120'
     '';
-    plugins = with pkgs.vimPlugins; [
-      nvim-lspconfig
-      cmp-nvim-lsp
-      cmp-buffer
-      cmp-path
-      cmp-cmdline
+    plugins = /* with pkgs.vimPlugins;*/ [
+      # pkgs.vimPlugins.nvim-lspconfig
+      pkgs.vimPlugins.cmp-nvim-lsp
+      pkgs.vimPlugins.cmp-buffer
+      pkgs.vimPlugins.cmp-path
+      pkgs.vimPlugins.cmp-cmdline
       
       {
-        plugin = nvim-cmp;
+        plugin = pkgs.vimPlugins.nvim-cmp;
         type = "lua";
         config = '' 
           local cmp = require("cmp")
@@ -93,7 +97,30 @@
 
           vim.keymap.set("n", "<C-y>", vim.diagnostic.open_float)
           vim.keymap.set("n", "K", vim.lsp.buf.hover)
+          vim.keymap.set("n", "<Leader>g", vim.lsp.buf.declaration)
+          vim.keymap.set("n", "<Leader>d", vim.lsp.buf.definition)
+          vim.keymap.set("n", "<Leader>r", vim.lsp.buf.references)
+          vim.keymap.set("n", "<Leader>a", vim.lsp.buf.code_action)
+          vim.keymap.set("n", "<Leader>n", vim.lsp.buf.rename)
+          vim.keymap.set("n", "<Leader>f", vim.lsp.buf.format)
 
+          vim.lsp.config("hls",
+          {
+            cmd = { "haskell-language-server-wrapper", "--lsp" },
+            filetypes = { "haskell", "lhaskell", "cabal"},
+            root_markers = {"hie.yaml", "stack.yaml", "cabal.project", "*.cabal", "package.yaml"},
+            settings = {
+              haskell = {
+                formattingProvider = "stylish-haskell",
+                cabalFormattingProvider = "cabal-fmt",
+              },
+            },
+          })
+          vim.lsp.enable("hls")
+
+
+
+          --[[
           local capabilities = require("cmp_nvim_lsp").default_capabilities()
           require("lspconfig")["hls"].setup {
             capabilities = capabilities
@@ -126,10 +153,12 @@
             } 
           }
 
+          ]]--
+
         ''; 
       }
       {
-        plugin = telescope-nvim;
+        plugin = pkgs.vimPlugins.telescope-nvim;
         type = "lua";
         config = ''
           local builtin = require("telescope.builtin")
@@ -137,14 +166,16 @@
           vim.keymap.set("n", "<leader>fg", builtin.live_grep, {})
           vim.keymap.set("n", "<leader>fb", builtin.buffers, {})
           vim.keymap.set("n", "<leader>fh", builtin.help_tags, {})
+          vim.keymap.set("n", "<leader>fe", builtin.diagnostics, {})
         '';
       } 
       {
-        plugin = cornelis;
+        plugin = pkgs.vimPlugins.cornelis;
         type = "lua";
         config = ''
           vim.g.cornelis_use_global_binary = 1;
           vim.g.cornelis_agda_prefix = "<c-l>";
+          vim.g.cornelis_debug = true
 
           local opts = { noremap=true, silent=true }
           vim.cmd([[
@@ -173,7 +204,7 @@
         '';
       } 
       {
-        plugin = papercolor-theme;
+        plugin = pkgs.vimPlugins.papercolor-theme;
         type = "lua";
         config = '' 
           Colors = {
@@ -220,7 +251,7 @@
         '';
       }
       {
-        plugin = haskell-vim;
+        plugin = pkgs.vimPlugins.haskell-vim;
         type = "lua";
         config = ''
           vim.g.haskell_enable_quantification   = 0
@@ -234,9 +265,9 @@
           vim.g.haskell_ident_disable           = 1
         '';
       }
-      (nvim-treesitter.withPlugins (p: with p; [ python lua c cpp glsl typst xml erlang ]))
-      vim-smoothie
-      typst-vim
+      (pkgs.vimPlugins.nvim-treesitter.withPlugins (p: with p; [ python lua c cpp glsl typst xml erlang ]))
+      pkgs.vimPlugins.vim-smoothie
+      pkgs.vimPlugins.typst-vim
     ];
   };
 }
