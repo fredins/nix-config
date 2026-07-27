@@ -34,7 +34,7 @@
       vim.opt.shiftwidth  = 4
       vim.opt.expandtab   = false
       vim.opt.backup      = false
-			vim.opt.swapfile    = false
+	  vim.opt.swapfile    = false
       vim.opt.scrolloff   = 10
       vim.opt.mouse       = 'a'
       vim.opt.undofile    = true
@@ -118,17 +118,19 @@
           })
           vim.lsp.enable("hls")
 
-          vim.lsp.config('clangd', {
-            root_markers = { '.clang-format', 'compile_commands.json' },
-              capabilities = {
-                textDocument = {
-                  completion = {
-                    completionItem = {
-                      snippetSupport = true,
-                    }
-                  }
+          vim.lsp.config("clangd", {
+			cmd = { "clangd" },
+            filetypes = { "c", "cpp"},
+            root_markers = { "compile_commands.json" },
+            capabilities = {
+              textDocument = {
+                completion = {
+             	  completionItem = {
+             	    snippetSupport = true,
+             	  }
                 }
               }
+		    }
           })
           vim.lsp.enable("clangd")
 
