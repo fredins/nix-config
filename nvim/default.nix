@@ -118,7 +118,19 @@
           })
           vim.lsp.enable("hls")
 
-
+          vim.lsp.config('clangd', {
+            root_markers = { '.clang-format', 'compile_commands.json' },
+              capabilities = {
+                textDocument = {
+                  completion = {
+                    completionItem = {
+                      snippetSupport = true,
+                    }
+                  }
+                }
+              }
+          })
+          vim.lsp.enable("clangd")
 
           --[[
           local capabilities = require("cmp_nvim_lsp").default_capabilities()
