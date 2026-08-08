@@ -25,6 +25,8 @@ import           XMonad.Layout.LayoutHints    as LayoutHints
 import           XMonad.Layout.LayoutModifier (ModifiedLayout)
 import           XMonad.Layout.ResizableTile  (MirrorResize (MirrorExpand, MirrorShrink),
                                                ResizableTall (..))
+import XMonad.Layout.ResizableThreeColumns 
+-- import XMonad.Layout.ThreeColumns (ThreeCol(ThreeColMid, ThreeCol, threeColFrac, threeColDelta, threeColNMaster))
 import           XMonad.ManageHook            ((-->), (=?))
 import qualified XMonad.StackSet              as StackSet
 
@@ -197,12 +199,19 @@ manageHook = XMonad.composeAll
 handleEventHook :: Event -> X All
 handleEventHook = LayoutHints.hintsEventHook
 
-type Layout = Choose ResizableTall (Choose (Mirror ResizableTall) Full)
+type Layout = Choose ResizableTall (Choose (Mirror ResizableTall) (Choose ResizableThreeCol Full))
 
 layout :: Layout a
-layout = tiled ||| Mirror tiled ||| Full
+layout = tiled ||| Mirror tiled ||| threeCol ||| Full
   where
-  tiled = ResizableTall 1 (3/100) (1/2) []
+  tiled = ResizableTall 1 (3 / 100) (1 / 2) []
+   
+  threeCol = ResizableThreeColMid 
+    { threeColNMaster= 1
+    , threeColDelta = 3 / 100
+    , threeColFrac=1 / 2
+    , threeColSlaves = []
+    }
 
 type LayoutModifier a =
   ModifiedLayout LayoutHints.LayoutHintsToCenter
@@ -217,7 +226,6 @@ layoutModifier = LayoutHints.layoutHintsToCenter . ManageDocks.avoidStruts
 config :: XConfig (LayoutModifier Layout)
 config = XMonad.def
   { XMonad.workspaces         = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
-  , XMonad.terminal           = "ghostty"
   , XMonad.modMask            = XMonad.mod4Mask
   , XMonad.focusFollowsMouse  = False
   , XMonad.keys               = keys

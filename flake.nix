@@ -14,14 +14,12 @@
     cornelis.url = "github:agda/cornelis";
     cornelis.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixgl.url = "github:nix-community/nixGL";
   };
 
   outputs = 
     { nixpkgs
     , home-manager
     , cornelis
-    , nixgl
     , ... 
     }@inputs : {
     # NixOS configuration entrypoint
@@ -49,7 +47,7 @@
       "fm@salmon" = home-manager.lib.homeManagerConfiguration {
         pkgs = import nixpkgs {
           system = "x86_64-linux";
-          overlays = [ nixgl.overlay ];
+          overlays = [ ];
         };
         extraSpecialArgs = { inherit nixpkgs; }; 
         modules = [ ./home-salmon.nix ];
@@ -57,7 +55,6 @@
       "marfre03@e140379" = home-manager.lib.homeManagerConfiguration {
         pkgs = import nixpkgs {
           system = "x86_64-linux";
-          overlays = [ nixgl.overlay ];
         };
         extraSpecialArgs = { inherit nixpkgs; }; 
         modules = [ ./home-work-laptop.nix ];

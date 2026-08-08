@@ -17,6 +17,12 @@
     };
   };
 
+
+  targets.genericLinux = {
+    gpu.enable = true;
+    enable = true;
+  };
+
   nix = {
     package = pkgs.nix;
     settings.experimental-features = [ "nix-command" "flakes" ];
@@ -27,22 +33,56 @@
     homeDirectory = "/home/marfre03";
     # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
     stateVersion = "22.05";
+
+    sessionVariables = {
+      XDG_TERMINAL = "ghostty";
+      TERMINAL = "ghostty";
+    };
+
     packages = with pkgs; [ 
       ghc 
       haskellPackages.hoogle
       ncdu
-      magic-wormhole
-	  mosh
+      mosh
     ];
+  };
+
+  programs.ghostty = {
+    enable = true;
+    settings = {
+      command = "direct:/bin/bash --login";
+      mouse-hide-while-typing = true;
+      window-decoration = false;
+      font-family = "DejaVu Sans Mono";
+      font-size = 11.0;
+
+      background = "#ffffff";
+      foreground = "#111111";
+      cursor-color = "#444444";
+      cursor-text = "#ffffff";
+      palette = [
+        "0=#ffffff"
+        "1=#af0000"
+        "2=#008700"
+        "3=#5f8700"
+        "4=#0087af"
+        "5=#878787"
+        "6=#005f87"
+        "7=#444444"
+        "8=#bcbcbc"
+        "9=#d70000"
+        "10=#d70087"
+        "11=#8700af"
+        "12=#d75f00"
+        "13=#d75f00"
+        "14=#005faf"
+        "15=#005f87"
+      ];
+    };
   };
 
   programs.command-not-found.enable = true;
   programs.home-manager.enable = true;
-
-  programs.ssh = {
-    enable = true;
-    enableDefaultConfig = true;
-  }
 
   services.picom.enable = true;
   services.picom.shadow = true;

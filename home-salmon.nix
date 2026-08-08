@@ -17,6 +17,11 @@
     };
   };
 
+  targets.genericLinux = {
+    gpu.enable = true;
+    enable = true;
+  };
+
   nix = {
     package = pkgs.nix;
     settings.experimental-features = [ "nix-command" "flakes" ];
@@ -28,14 +33,13 @@
     # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
     stateVersion = "22.05";
     sessionVariables = {
-      XDG_TERMINAL = "nixGLIntel ghostty";
-      TERMINAL = "nixGLIntel ghostty";
+      XDG_TERMINAL = "ghostty";
+      TERMINAL = "ghostty";
     };
     packages = with pkgs; [ 
       lmodern
       inotify-tools
       keepassxc
-      # nixgl.nixGLIntel
       erlang
       erlang-language-platform
       texlive.combined.scheme-full

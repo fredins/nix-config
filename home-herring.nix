@@ -29,6 +29,8 @@
     sessionVariables = {
       XDG_TERMINAL = "ghostty";
       TERMINAL = "ghostty";
+      EDITOR="nvim";
+      BROWSER="firefox";
     };
   
     packages = with pkgs; [
@@ -133,12 +135,12 @@
       font-family = "DejaVu Sans Mono";
       font-size = 11.0;
 
-      background = "#eeeeee";
+      background = "#ffffff";
       foreground = "#111111";
       cursor-color = "#444444";
-      cursor-text = "#eeeeee";
+      cursor-text = "#ffffff";
       palette = [
-        "0=#eeeeee"
+        "0=#ffffff"
         "1=#af0000"
         "2=#008700"
         "3=#5f8700"
