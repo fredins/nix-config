@@ -5,7 +5,9 @@
 module Main where
 
 import           Data.Map                     (Map)
+import           Data.Maybe                   (fromMaybe)
 import           Data.Monoid                  (All, Endo)
+import           System.Environment           (lookupEnv)
 
 import qualified Data.Map                     as Map
 import qualified XMonad
@@ -215,7 +217,7 @@ layoutModifier = LayoutHints.layoutHintsToCenter . ManageDocks.avoidStruts
 config :: XConfig (LayoutModifier Layout)
 config = XMonad.def
   { XMonad.workspaces         = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
-  , XMonad.terminal           = "kitty"
+  , XMonad.terminal           = "ghostty"
   , XMonad.modMask            = XMonad.mod4Mask
   , XMonad.focusFollowsMouse  = False
   , XMonad.keys               = keys
@@ -234,9 +236,12 @@ navigationConfig = Navigation2D.def
   }
 
 main :: IO ()
-main = xmonad
-     $ Navigation2D.withNavigation2DConfig navigationConfig
-     $ Hooks.ewmhFullscreen
-     $ Hooks.ewmh
-     $ ManageDocks.docks
-     config
+main = do
+  terminalCommand <- fromMaybe "ghostty" <$> lookupEnv "XDG_TERMINAL"
+
+  xmonad
+    $ Navigation2D.withNavigation2DConfig navigationConfig
+    $ Hooks.ewmhFullscreen
+    $ Hooks.ewmh
+    $ ManageDocks.docks
+    $ config { XMonad.terminal = terminalCommand }

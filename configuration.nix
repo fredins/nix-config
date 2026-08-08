@@ -117,11 +117,6 @@
     openFirewall = true;
   };
 
-  environment.sessionVariables = rec {
-    EDITOR = "nvim";
-	  TERMINAL = "alacritty";
-  };
-
   environment.etc."current-system-packages".text =
   let
     packages = builtins.map (p: "${p.name}") config.environment.systemPackages;

@@ -25,6 +25,11 @@
 
     # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
     stateVersion = "22.05";
+
+    sessionVariables = {
+      XDG_TERMINAL = "ghostty";
+      TERMINAL = "ghostty";
+    };
   
     packages = with pkgs; [
       # Python
@@ -119,6 +124,40 @@
     };
   };
 
+
+  programs.ghostty = {
+    enable = true;
+    settings = {
+      mouse-hide-while-typing = true;
+      window-decoration = false;
+      font-family = "DejaVu Sans Mono";
+      font-size = 11.0;
+
+      background = "#eeeeee";
+      foreground = "#111111";
+      cursor-color = "#444444";
+      cursor-text = "#eeeeee";
+      palette = [
+        "0=#eeeeee"
+        "1=#af0000"
+        "2=#008700"
+        "3=#5f8700"
+        "4=#0087af"
+        "5=#878787"
+        "6=#005f87"
+        "7=#444444"
+        "8=#bcbcbc"
+        "9=#d70000"
+        "10=#d70087"
+        "11=#8700af"
+        "12=#d75f00"
+        "13=#d75f00"
+        "14=#005faf"
+        "15=#005f87"
+      ];
+    };
+  };
+
   programs.command-not-found.enable = true;
   programs.home-manager.enable = true;
   programs.git = {
@@ -136,7 +175,6 @@
     historyControl = ["erasedups"];
     bashrcExtra = ''
       export EDITOR="nvim";
-      export TERMINAL="kitty";
       export BROWSER="firefox"
       export PATH=$PATH:/home/fm/.local/bin:/home/fm/.cabal/bin
     '';

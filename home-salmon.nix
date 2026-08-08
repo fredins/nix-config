@@ -27,6 +27,10 @@
     homeDirectory = "/home/fm";
     # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
     stateVersion = "22.05";
+    sessionVariables = {
+      XDG_TERMINAL = "nixGLIntel ghostty";
+      TERMINAL = "nixGLIntel ghostty";
+    };
     packages = with pkgs; [ 
       lmodern
       inotify-tools
@@ -59,7 +63,6 @@
     historyControl = ["erasedups"];
     bashrcExtra = ''
       export EDITOR="nvim";
-      export TERMINAL="kitty";
       export BROWSER="firefox"
       export PATH=$PATH:/home/fm/.ghcup/bin:/home/fm/.local/bin:/home/fm/.cabal/bin
       . /home/fm/.nix-profile/etc/profile.d/nix.sh

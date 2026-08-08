@@ -44,6 +44,16 @@
       vim.opt.signcolumn  = 'no'
       vim.opt.colorcolumn = '120'
       vim.opt.list        = true
+      vim.g.clipboard     = "osc52"
+
+      vim.api.nvim_create_user_command("Codex", function()
+        vim.cmd("terminal codex --no-alt-screen")
+        vim.cmd("startinsert")
+      end, { desc = "Launch Codex" })
+
+      vim.keymap.set("t", "<C-n>", [[<C-\><C-n>]], {
+        desc = "Leave terminal mode",
+      })
     '';
     plugins = /* with pkgs.vimPlugins;*/ [
       # pkgs.vimPlugins.nvim-lspconfig
