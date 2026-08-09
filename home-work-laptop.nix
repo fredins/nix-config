@@ -37,9 +37,11 @@
     sessionVariables = {
       XDG_TERMINAL = "ghostty";
       TERMINAL = "ghostty";
+      BROWSER = "firefox";
     };
 
     packages = with pkgs; [ 
+      firefox
       ghc 
       haskellPackages.hoogle
       ncdu
@@ -47,10 +49,22 @@
     ];
   };
 
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "text/html" = [ "firefox.desktop" ];
+      "x-scheme-handler/http" = [ "firefox.desktop" ];
+      "x-scheme-handler/https" = [ "firefox.desktop" ];
+      "x-scheme-handler/about" = [ "firefox.desktop" ];
+      "x-scheme-handler/unknown" = [ "firefox.desktop" ];
+    };
+  };
+
   programs.ghostty = {
     enable = true;
     settings = {
       command = "direct:/bin/bash --login";
+      copy-on-select = "clipboard";
       mouse-hide-while-typing = true;
       window-decoration = false;
       font-family = "DejaVu Sans Mono";

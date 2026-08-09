@@ -109,9 +109,15 @@
   };
 
 
-  xdg = {
-    mimeApps.defaultApplications = {
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
       "application/pdf" = [ "okular.desktop" ];
+      "text/html" = [ "firefox.desktop" ];
+      "x-scheme-handler/http" = [ "firefox.desktop" ];
+      "x-scheme-handler/https" = [ "firefox.desktop" ];
+      "x-scheme-handler/about" = [ "firefox.desktop" ];
+      "x-scheme-handler/unknown" = [ "firefox.desktop" ];
     };
   };
 
@@ -130,6 +136,7 @@
   programs.ghostty = {
     enable = true;
     settings = {
+      copy-on-select = "clipboard";
       mouse-hide-while-typing = true;
       window-decoration = false;
       font-family = "DejaVu Sans Mono";
