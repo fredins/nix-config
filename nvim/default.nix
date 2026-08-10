@@ -51,7 +51,7 @@
         vim.cmd("startinsert")
       end, { desc = "Launch Codex" })
 
-      vim.keymap.set("t", "<C-m>", [[<C-\><C-n>]], {
+      vim.keymap.set("t", "<C-ö>", [[<C-\><C-n>]], {
         desc = "Leave terminal mode",
       })
     '';
