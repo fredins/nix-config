@@ -21,7 +21,8 @@
       # llvmPackages_15.libstdcxxClang
       llvmPackages.libllvm
       # llvmPackages.clangUseLLVM
-      pyright
+      ruff
+      ty
       # erlang-language-platform
       texliveSmall
       texlab
@@ -56,7 +57,6 @@
       })
     '';
     plugins = /* with pkgs.vimPlugins;*/ [
-      # pkgs.vimPlugins.nvim-lspconfig
       pkgs.vimPlugins.cmp-nvim-lsp
       pkgs.vimPlugins.cmp-buffer
       pkgs.vimPlugins.cmp-path
@@ -140,13 +140,28 @@
           })
           vim.lsp.enable("clangd")
 
+          vim.lsp.config("ty", {
+            cmd = { "ty", "server" },
+            filetypes = { "python" },
+            root_markers = { "ty.toml", "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", ".git" },
+            capabilities = capabilities,
+          })
+          vim.lsp.enable("ty")
+
+          vim.lsp.config("ruff", {
+            cmd = { "ruff", "server" },
+            filetypes = { "python" },
+            root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
+            capabilities = capabilities,
+            on_attach = function(client)
+              client.server_capabilities.hoverProvider = false
+            end,
+          })
+          vim.lsp.enable("ruff")
+
           --[[
           local capabilities = require("cmp_nvim_lsp").default_capabilities()
           require("lspconfig")["hls"].setup {
-            capabilities = capabilities
-          }
-
-          require("lspconfig")["pyright"].setup {
             capabilities = capabilities
           }
 
