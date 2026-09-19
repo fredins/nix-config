@@ -1,8 +1,15 @@
-{ pkgs, ... }: 
+{ pkgs, ... }:
 {
   imports = [
-    ./nvim
+    ../../modules/agda.nix
+    ../../modules/ty.nix
+    ../../modules/ruff.nix
+    ../../modules/nvim.nix
   ];
+
+  programs.agda.enable = true;
+  programs.ty.enable = true;
+  programs.ruff.enable = true;
 
   nixpkgs = {
     # You can add overlays here
@@ -30,7 +37,7 @@
       ghc 
       haskellPackages.hoogle
       ncdu
-	  mosh
+      mosh
     ];
   };
 
@@ -51,6 +58,11 @@
       };
       ui.default-command = "log";
     };
+  };
+
+  programs.git = {
+    enable = true;
+    settings.init.defaultBranch = "master";
   };
 
 

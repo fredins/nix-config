@@ -1,10 +1,21 @@
 
-{ pkgs, ... }: 
+{ inputs, pkgs, ... }:
 {
   imports = [
-    ./nvim
-    ./xmonad
+    ../../modules/agda.nix
+    ../../modules/ty.nix
+    ../../modules/ruff.nix
+    ../../modules/nvim.nix
+    ../../modules/xmonad
   ];
+
+  programs.agda = {
+    enable = true;
+    agdaPackage = inputs.agda.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    agdaStdlibPackage = null;
+  };
+  programs.ty.enable = true;
+  programs.ruff.enable = true;
 
   /*
   nixpkgs = {
@@ -82,7 +93,6 @@
       haskellPackages.hoogle
       haskellPackages.haskell-language-server
       # haskell.packages.ghc96.haskell-language-server
-      (agda.withPackages [ agdaPackages.standard-library ])
       zlib
 
       # erlang
@@ -101,7 +111,7 @@
       llvmPackages_18.libllvm
       clang
       eduvpn-client
-      gcr # gnome-keyring prompter
+      gcr_3 # gnome-keyring prompter
       nasm
       codex
       spirv-tools
@@ -174,6 +184,7 @@
     settings = {
       user.name = "fredins";
       user.email = "fredin.martin@gmail.com";
+      init.defaultBranch = "master";
       # pull.rebase = true;
     };
   };

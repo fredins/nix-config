@@ -16,6 +16,8 @@
     cornelis.url = "github:agda/cornelis";
     cornelis.inputs.nixpkgs.follows = "nixpkgs";
 
+    agda.url = "github:fredins/agda/master";
+
   };
 
   outputs = 
@@ -38,7 +40,8 @@
             # home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "hm-backup";
-            home-manager.users.fm = import ./home-herring.nix;
+            home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.users.fm = import ./hosts/herring/home.nix;
           }
         ];
       };
@@ -50,24 +53,23 @@
       "fm@salmon" = home-manager.lib.homeManagerConfiguration {
         pkgs = import nixpkgs {
           system = "x86_64-linux";
-          overlays = [ ];
         };
         extraSpecialArgs = { inherit nixpkgs; }; 
-        modules = [ ./home-salmon.nix ];
+        modules = [ ./hosts/salmon/home.nix ];
       };
       "marfre03@e140379" = home-manager.lib.homeManagerConfiguration {
         pkgs = import nixpkgs {
           system = "x86_64-linux";
         };
         extraSpecialArgs = { inherit nixpkgs; }; 
-        modules = [ ./home-work-laptop.nix ];
+        modules = [ ./hosts/work-laptop/home.nix ];
       };
       "marfre03@e141217" = home-manager.lib.homeManagerConfiguration {
         pkgs = import nixpkgs {
           system = "x86_64-linux";
         };
         extraSpecialArgs = { inherit nixpkgs; }; 
-        modules = [ ./home-work-desktop.nix ];
+        modules = [ ./hosts/work-desktop/home.nix ];
       };
     };
   };

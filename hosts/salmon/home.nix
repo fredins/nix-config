@@ -1,9 +1,16 @@
-{ pkgs, ... }: 
+{ pkgs, ... }:
 {
   imports = [
-    ./nvim
-    ./xmonad
+    ../../modules/agda.nix
+    ../../modules/ty.nix
+    ../../modules/ruff.nix
+    ../../modules/nvim.nix
+    ../../modules/xmonad
   ];
+
+  programs.agda.enable = true;
+  programs.ty.enable = true;
+  programs.ruff.enable = true;
 
   nixpkgs = {
     # You can add overlays here
