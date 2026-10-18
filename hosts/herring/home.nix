@@ -6,21 +6,27 @@
     ../../modules/ty.nix
     ../../modules/ruff.nix
     ../../modules/nvim.nix
-    ../../modules/xmonad
   ];
+
 
   programs.agda = {
     enable = true;
-    agdaPackage = inputs.agda.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    agdaStdlibPackage = null;
+    agdaPackage = pkgs.agda.unwrapped;
+    agdaStdlibPackage = pkgs.agdaPackages.standard-library.overrideAttrs (_: {
+      version = "master";
+      src = inputs.agda-stdlib;
+    });
   };
   programs.ty.enable = true;
   programs.ruff.enable = true;
 
-  /*
   nixpkgs = {
     # You can add overlays here
     # Configure your nixpkgs instance
+    overlays = [
+      inputs.cornelis.overlays.cornelis
+      inputs.agda.overlays.default
+    ];
     config = {
       # Disable if you don't want unfree packages
       allowUnfree = true;
@@ -28,7 +34,6 @@
       allowUnfreePredicate = (_: true);
     };
   };
-  */
 
   home = { 
     username = "fm";
@@ -53,7 +58,14 @@
 
       # System and utilities
       lxqt.lxqt-themes
-      kdePackages.oxygen-icons
+      (kdePackages.oxygen-icons.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          rm -f \
+            "$out/share/icons/oxygen/simbolicActions/22x22/actions/go-first copy.svg" \
+            "$out/share/icons/oxygen/simbolicActions/24x24/actions/go-first copy.svg" \
+            "$out/share/icons/oxygen/simbolicActions/48x48/actions/go-first copy.svg"
+        '';
+      }))
       powertop
       ncdu
       pciutils
@@ -89,11 +101,11 @@
       # haskell.compiler.ghc967
       # hlint
       haskellPackages.cabal-install
+      haskell.packages.ghc914.haskell-language-server
       # haskellPackages.stylish-haskell
       haskellPackages.hoogle
-      haskellPackages.haskell-language-server
-      # haskell.packages.ghc96.haskell-language-server
       zlib
+
 
       # erlang
       # erlang-language-platform
@@ -104,17 +116,28 @@
       python3
 
       # Other
-      ltex-ls
+      ltex-ls-plus
       texliveSmall
 
       yt-dlp
       llvmPackages_18.libllvm
-      clang
+      (lib.hiPrio clang)
       eduvpn-client
       gcr_3 # gnome-keyring prompter
       nasm
       codex
       spirv-tools
+      spotify
+
+      cmake
+      # Keep Clang as the default for shared commands such as cpp.
+      (lib.lowPrio gcc)
+      pkg-config
+      SDL2
+      glew
+      glm
+      libGL
+      libGLU
     ];
   };
 
@@ -139,6 +162,7 @@
         email = "fredin.martin@gmail.com";
       };
       ui.default-command = "log";
+      ui.diff-formatter = ":git";
     };
   };
 

@@ -20,6 +20,8 @@ let
       '';
 in
 {
+  imports = [ ./nvim/cornelis.nix ];
+
   options.programs.agda = {
     enable = lib.mkEnableOption "Agda and its Cornelis Neovim integration";
 
@@ -51,7 +53,6 @@ in
     home.packages = [ agdaWithStdlib ];
     programs.neovim = lib.mkIf config.programs.neovim.enable {
       extraPackages = [ agdaWithStdlib pkgs.cornelis ];
-      plugins = [ (import ./nvim/cornelis.nix { inherit pkgs; }) ];
     };
   };
 }

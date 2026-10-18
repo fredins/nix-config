@@ -4,20 +4,39 @@
       "inputs": {
         "flake-parts": "flake-parts",
         "ghc-wasm": "ghc-wasm",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
-        "lastModified": 1789714174,
-        "narHash": "sha256-krkyQ/fS5DLEvjGk4dtrIHCUKWXZeYhx8nUcsceo1Lw=",
-        "owner": "fredins",
+        "lastModified": 1794552819,
+        "narHash": "sha256-0zXyUgcd85II5BkeqQuU40ERd4AgbE9Dhzmyg0uY7Iw=",
+        "owner": "agda",
         "repo": "agda",
-        "rev": "1255fda4066a2b0ba7e5b8c82d400c08108ac3b3",
+        "rev": "da046d6903b7f587f5add669650e52f378f57834",
         "type": "github"
       },
       "original": {
-        "owner": "fredins",
-        "ref": "master",
+        "owner": "agda",
+        "ref": "v2.9.0",
         "repo": "agda",
+        "type": "github"
+      }
+    },
+    "agda-stdlib": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796418353,
+        "narHash": "sha256-UcjntizJAd8rNIdsmZ2ylL1svFoWBanemqw5TVD4joQ=",
+        "owner": "agda",
+        "repo": "agda-stdlib",
+        "rev": "b71bffea9912b154562276f6d75534e52ac5a287",
+        "type": "github"
+      },
+      "original": {
+        "owner": "agda",
+        "ref": "master",
+        "repo": "agda-stdlib",
         "type": "github"
       }
     },
@@ -30,15 +49,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1784925254,
-        "narHash": "sha256-OQlTqhs7ZwLbiby5v96upm2xQqQWLKqRMzoDynnM1BQ=",
+        "lastModified": 1743440745,
+        "narHash": "sha256-dGS6De3EtTirgEMDMSjA+iBNc670W7pG4eA02Nq7Azo=",
         "owner": "agda",
         "repo": "cornelis",
-        "rev": "cddeac119a2fb3ecb093a28e35426b014c0963dd",
+        "rev": "deda7eb399efe94cc49c645da7b6f94780fe0c19",
         "type": "github"
       },
       "original": {
         "owner": "agda",
+        "ref": "v2.8.0",
         "repo": "cornelis",
         "type": "github"
       }
@@ -134,14 +154,14 @@
     },
     "hardware": {
       "inputs": {
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1789752250,
-        "narHash": "sha256-q0J27mJDfd4BM9a7KcMVbcRmqyU+goQwudbMIu66qsg=",
+        "lastModified": 1796139414,
+        "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
         "owner": "nixos",
         "repo": "nixos-hardware",
-        "rev": "b2d7d02644f0002535a3bb51a73780945cdc7ba4",
+        "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
         "type": "github"
       },
       "original": {
@@ -157,16 +177,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1789765459,
-        "narHash": "sha256-voJJ5IZR4w2149u2Jm/j2zifeWROlpZQ+JzmCQwjgn8=",
+        "lastModified": 1796442867,
+        "narHash": "sha256-vc76y0ChESUL4pTXJ+PNvgVJLDvauOrU27hgawpK3bQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "17903129f47656fa4d07e78ad87f6592ff4f2527",
+        "rev": "945015d13ccc171a2d58cc5dff9c0ed4331549e1",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
-        "ref": "master",
+        "ref": "release-26.11",
         "repo": "home-manager",
         "type": "github"
       }
@@ -207,22 +227,6 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1767799921,
-        "narHash": "sha256-r4GVX+FToWVE2My8VVZH4V0pTIpnu2ZE8/Z4uxGEMBE=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "d351d0653aeb7877273920cd3e823994e7579b0b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-25.11",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_3": {
-      "locked": {
         "lastModified": 1789546076,
         "narHash": "sha256-vWkSk5bbfTqdtMoSgD9FshACO8JCvXTFi+3cqEp0mH0=",
         "rev": "b1b875982b17dabde9b4a37f3e229e74913e6db3",
@@ -234,18 +238,18 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_3": {
       "locked": {
-        "lastModified": 1789785513,
-        "narHash": "sha256-B44WL6h0XoLjJ41bUPJk0X5SDinLCII//6EcBLXKiJ0=",
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "20b1ddd1aa5ace70c9468305030aa4f9ef79671b",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
         "owner": "nixos",
-        "ref": "nixos-unstable",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -253,10 +257,12 @@
     "root": {
       "inputs": {
         "agda": "agda",
+        "agda-stdlib": "agda-stdlib",
         "cornelis": "cornelis",
         "hardware": "hardware",
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_3",
+        "xmonad-config": "xmonad-config"
       }
     },
     "systems": {
@@ -286,6 +292,27 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "xmonad-config": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792356844,
+        "narHash": "sha256-GZT62/cIvqDanXjSgNxbH0jDwBIikBGG27J+kOZtVGs=",
+        "owner": "fredins",
+        "repo": "xmonad-config",
+        "rev": "ee6b80feba0d4e1fbd20d5a38b56e6a5a11e516d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fredins",
+        "ref": "master",
+        "repo": "xmonad-config",
         "type": "github"
       }
     }

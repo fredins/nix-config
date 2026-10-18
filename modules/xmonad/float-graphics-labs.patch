@@ -1,0 +1,17 @@
+--- a/src/Main.hs
++++ b/src/Main.hs
+@@ -193,6 +193,14 @@
+  , Place.placeHook $ Place.smart (1/2, 1/2)
+  , ManageHelpers.isDialog --> XMonad.doFloat
+  , XMonad.className =? "Vulkan" --> XMonad.doFloat
++ , XMonad.composeAll
++     [ XMonad.title =? windowTitle --> XMonad.doFloat
++     | windowTitle <-
++         [ "OpenGL Lab 1", "OpenGL Lab 2", "OpenGL Lab 3"
++         , "OpenGL Lab 4", "OpenGL Lab 5", "OpenGL Lab 6"
++         , "OpenGL Project", "Pathtracer"
++         ]
++     ]
+  , XMonad.className =? "Com.cisco.secureclient.gui" --> XMonad.doShift "9"
+  , XMonad.className =? "Slack" --> XMonad.doShift "9"
+  ]

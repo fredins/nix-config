@@ -13,6 +13,7 @@
 
     # Import your generated (nixos-generate-config) hardware configuration
     ./hardware-configuration.nix
+    ./modules/xmonad/nixos-module.nix
   ];
 
   nixpkgs = {
@@ -68,11 +69,11 @@
   };
 
   services.displayManager = {
+      defaultSession = "lxqt";
       sddm = {
         enable = true;
 	      theme = "maldives";
       };
-      defaultSession = "lxqt";
       autoLogin = {
         enable = true;
 	      user = "fm";
@@ -154,6 +155,7 @@
 
   boot.loader = {
     systemd-boot.enable = true;
+    systemd-boot.configurationLimit = 3;
     efi.canTouchEfiVariables = true;
     efi.efiSysMountPoint = "/boot/efi";
   };

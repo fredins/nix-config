@@ -5,7 +5,7 @@
     ../../modules/ty.nix
     ../../modules/ruff.nix
     ../../modules/nvim.nix
-    ../../modules/xmonad
+    ../../modules/xmonad/home-module.nix
   ];
 
   programs.agda.enable = true;

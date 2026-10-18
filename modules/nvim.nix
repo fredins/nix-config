@@ -14,9 +14,9 @@
         ripgrep
         fd
         # ghc
-        haskellPackages.haskell-language-server
         haskellPackages.stylish-haskell
-        # clang-tools
+        haskell.packages.ghc914.haskell-language-server
+        clang-tools
         # llvmPackages_15.libstdcxxClang
         llvmPackages.libllvm
         # llvmPackages.clangUseLLVM
@@ -116,28 +116,28 @@
 
               local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-              vim.lsp.config("hls",
-              {
-                cmd = { "haskell-language-server-wrapper", "--lsp" },
-                filetypes = { "haskell", "lhaskell", "cabal"},
-                root_markers = {"hie.yaml", "stack.yaml", "cabal.project", "*.cabal", "package.yaml"},
-                capabilities = capabilities,
-                settings = {
-                  haskell = {
-                    formattingProvider = "stylish-haskell",
-                    cabalFormattingProvider = "cabal-fmt",
-                  },
-                },
-              })
-              vim.lsp.enable("hls")
-
               vim.lsp.config("clangd", {
-                cmd = { "clangd" },
+                cmd = { "clangd", "--query-driver=/nix/store/*-gcc-wrapper-*/bin/g++,/nix/store/*-gcc-wrapper-*/bin/c++" },
                 filetypes = { "c", "cpp"},
                 root_markers = { "compile_commands.json" },
                 capabilities = capabilities,
               })
               vim.lsp.enable("clangd")
+
+              vim.lsp.config("hls", {
+                cmd = { "haskell-language-server-wrapper", "--lsp" },
+                filetypes = { "haskell", "lhaskell" },
+                root_markers = {
+                  "hie.yaml",
+                  "stack.yaml",
+                  "cabal.project",
+                  "cabal.project.local",
+                  "package.yaml",
+                  ".git",
+                },
+                capabilities = capabilities,
+              })
+              vim.lsp.enable("hls")
 
               --[[
               local capabilities = require("cmp_nvim_lsp").default_capabilities()
